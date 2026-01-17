@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#6ab04c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/manifest.json">
+    <title>كفاءة بلس | منصة الصيانة المنزلية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              kafaa: {
+                green: '#6ab04c',
+                orange: '#f0932b',
+                dark: '#2f3640',
+                light: '#f4f7f6'
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        :root {
+            --bg-main: #f4f7f6;
+            --kafaa-green: #6ab04c;
+            --kafaa-orange: #f0932b;
+            --kafaa-dark: #2f3640;
+            --kafaa-gradient: linear-gradient(135deg, #6ab04c 0%, #4e8d35 100%);
+            --card-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        .dark {
+            --bg-main: #0f172a;
+            --kafaa-dark: #f1f5f9;
+            --card-bg: rgba(30, 41, 59, 0.7);
+        }
+
+        body { 
+          font-family: 'Cairo', sans-serif;
+          background-color: var(--bg-main);
+          color: var(--kafaa-dark);
+          -webkit-tap-highlight-color: transparent;
+          user-select: none;
+          /* منع التمرير الزائد (Bounce effect) الذي يظهر في الويب */
+          overscroll-behavior-y: contain;
+          overflow-x: hidden;
+        }
+
+        .soft-card {
+          background: var(--card-bg);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid rgba(106, 176, 76, 0.1);
+          border-radius: 2rem;
+        }
+
+        .kafaa-gradient { background: var(--kafaa-gradient); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* جعل التطبيق يأخذ كامل الشاشة في الـ APK */
+        #root {
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+    <script>
+      // تسجيل Service Worker لتحسين أداء الـ APK ودعم العمل بدون إنترنت
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW reg error:', err));
+        });
+      }
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

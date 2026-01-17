@@ -1,0 +1,14 @@
+{
+  "name": "Kafaa Plus Cloud",
+  "short_name": "كفاءة بلس",
+  "description": "منصة الصيانة المنزلية الذكية المدعومة بقاعدة بيانات Vercel KV السحابية",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#6ab04c",
+  "background_color": "#f4f7f6",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
